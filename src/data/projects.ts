@@ -46,9 +46,9 @@ export const PROJECTS: Project[] = [
     tags: ["Proprioception", "Manipulation", "PPO", "MuJoCo", "Franka Panda", "Sim-to-Real"],
     summary: "A CMU Robot Autonomy team project investigating blind peg insertion with a Franka Panda. Contact-based localization and a residual reinforcement learning policy use joint sensing to find and insert a peg without a camera or wrist force-torque sensor.",
     media: {
-      type: "image",
-      src: "/assets/img/proprioceptive_insertion.png",
-      alt: "MuJoCo simulation of a Franka gripper positioning a peg above a hole",
+      type: "video",
+      src: "https://www.youtube.com/watch?v=goadGOkuW4I",
+      alt: "Proprioceptive peg insertion project demonstration",
     },
     links: [
       { label: "Details", href: "/projects/proprioceptive-peg-insertion", kind: "primary" },
@@ -79,8 +79,8 @@ export const PROJECTS: Project[] = [
     summary: "Autonomous navigation for an F1TENTH race car using waypoint tracking, LiDAR-based obstacle avoidance, and sampling-based motion planning, developed in simulation and demonstrated on hardware as part of CMU Robot Mobility.",
     media: {
       type: "image",
-      src: "/assets/img/f1tenth.png",
-      alt: "RViz view of the F1TENTH simulation and obstacle course",
+      src: "/assets/img/f1tenth_real.jpg",
+      alt: "Physical F1TENTH car with LiDAR and onboard computer",
     },
     links: [
       { label: "Details", href: "/projects/f1tenth-autonomous-driving", kind: "primary" },

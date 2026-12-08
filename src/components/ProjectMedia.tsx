@@ -16,6 +16,12 @@ export default function ProjectMedia({ src, alt, className, controls = false }: 
     )
   }
 
+  const youtubeId = src.match(/^https:\/\/(?:www\.)?youtube\.com\/watch\?v=([\w-]{11})/)?.[1]
+  if (youtubeId) {
+    const params = new URLSearchParams({ autoplay: controls ? '0' : '1', mute: '1', loop: '1', playlist: youtubeId, controls: controls ? '1' : '0', playsinline: '1', rel: '0' })
+    return <iframe className={className} src={`https://www.youtube.com/embed/${youtubeId}?${params}`} title={alt} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+  }
+
   const isVideo = /\.(mp4|webm|mov)$/i.test(src)
 
   if (isVideo) {
