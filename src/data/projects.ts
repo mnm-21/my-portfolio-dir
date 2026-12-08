@@ -38,6 +38,69 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: "proprioceptive-peg-insertion",
+    cardNumber: 12,
+    title: "Blind Proprioceptive Peg Insertion",
+    shortTitle: "Proprioceptive Peg Insertion",
+    category: "Robot Autonomy",
+    tags: ["Proprioception", "Manipulation", "PPO", "MuJoCo", "Franka Panda", "Sim-to-Real"],
+    summary: "A CMU Robot Autonomy team project investigating blind peg insertion with a Franka Panda. Contact-based localization and a residual reinforcement learning policy use joint sensing to find and insert a peg without a camera or wrist force-torque sensor.",
+    media: {
+      type: "image",
+      src: "/assets/img/proprioceptive_insertion.png",
+      alt: "MuJoCo simulation of a Franka gripper positioning a peg above a hole",
+    },
+    links: [
+      { label: "Details", href: "/projects/proprioceptive-peg-insertion", kind: "primary" },
+      { label: "GitHub", href: "https://github.com/rborah-cmu/team-kilo-blind-insertion", external: true },
+      { label: "Demo Video", href: "https://www.youtube.com/watch?v=goadGOkuW4I", external: true },
+    ],
+    detail: {
+      overview: [
+        "Autonomous assembly often relies on cameras, external sensors, and precisely positioned fixtures. This project asks a Franka Panda to locate a randomly placed fixture within a known workspace and insert a peg with 0.4 mm nominal diameter clearance using joint sensing and contact feedback.",
+        "Team Kilo combines contact-based localization with a reinforcement learning insertion policy, trained in MuJoCo and successfully deployed on the real robot.",
+      ],
+      sections: [
+        { title: "Snake-Based Localization", paragraphs: ["The robot sweeps the workspace in a snake pattern until the peg contacts the fixture. It then probes the fixture's faces, fits its position and orientation from contact points and estimated forces, and searches for the hole. This provides an estimated starting point for insertion without external sensing."] },
+        { title: "Residual Reinforcement Learning", paragraphs: ["A PPO policy receives a history of proprioceptive observations and outputs bounded Cartesian corrections to a scripted spiral insertion controller. During training, an asymmetric critic receives additional simulator state, while the deployed actor uses only its available observation history."] },
+        { title: "Simulation Results", paragraphs: ["On 50 paired unseen simulation starts, both the scripted baseline and the learned residual completed 50 insertions. Mean insertion time fell from 16.40 to 14.09 seconds, a 14.1% improvement. The result demonstrates faster simulated insertion; it does not establish improved force behavior or real-world reliability."] },
+        { title: "Real-Robot Deployment", paragraphs: ["The team exported the trained actor and deployed it through a FrankaPy pipeline with calibration, contact sensing, and impedance control. The learned policy successfully inserted the peg on the real Franka robot."] },
+      ],
+      stack: ["Franka Panda", "MuJoCo", "PPO", "PyTorch", "FrankaPy", "Python"],
+    },
+  },
+  {
+    id: "f1tenth-autonomous-driving",
+    cardNumber: 11,
+    title: "F1TENTH Autonomous Driving: Planning and Control",
+    shortTitle: "F1TENTH Autonomous Driving",
+    category: "Autonomous Robotics",
+    tags: ["F1TENTH", "ROS 2", "LiDAR", "Pure Pursuit", "RRT", "Motion Planning"],
+    summary: "Autonomous navigation for an F1TENTH race car using waypoint tracking, LiDAR-based obstacle avoidance, and sampling-based motion planning, developed in simulation and demonstrated on hardware as part of CMU Robot Mobility.",
+    media: {
+      type: "image",
+      src: "/assets/img/f1tenth.png",
+      alt: "RViz view of the F1TENTH simulation and obstacle course",
+    },
+    links: [
+      { label: "Details", href: "/projects/f1tenth-autonomous-driving", kind: "primary" },
+      { label: "Waypoint Following", href: "https://youtu.be/WsA8X2y0ipg", external: true },
+      { label: "Obstacle Avoidance", href: "https://youtu.be/aoe1_atC17c", external: true },
+      { label: "Simulation", href: "https://youtu.be/H3QJArm_xdg", external: true },
+    ],
+    detail: {
+      overview: [
+        "This CMU Robot Mobility project explores autonomous navigation on an F1TENTH car, from reactive LiDAR obstacle avoidance to waypoint tracking and sampling-based local planning. Individual simulation work was complemented by team demonstrations on the physical car.",
+      ],
+      sections: [
+        { title: "Waypoint Tracking", paragraphs: ["A Pure Pursuit controller follows a sequence of waypoints by selecting a lookahead target and computing steering commands in the vehicle frame. RViz visualizes the route and the selected target; on hardware, a provided particle filter supplies the car's pose." ] },
+        { title: "Planning and Obstacle Avoidance", paragraphs: ["A rapidly exploring random tree (RRT) planner uses LiDAR observations to plan local paths around obstacles, with Pure Pursuit used to track the resulting path. The work also explored reactive Follow the Gap navigation in simulation and on the team's physical car." ] },
+        { title: "Evaluation", paragraphs: ["The project includes simulation demonstrations of waypoint tracking and obstacle avoidance, alongside team videos of waypoint following and obstacle avoidance in the CMU AI Makerspace. In one reactive simulation course, the car passed four of five obstacles but frequently selected a blocked path at the final L-shaped obstacle." ] },
+      ],
+      stack: ["F1TENTH", "ROS 2", "LiDAR", "Pure Pursuit", "RRT", "RViz", "C++", "Python"],
+    },
+  },
+  {
     id: "unitree-g1-sonic-teleop",
     cardNumber: 1,
     title: "Whole-Body VR Teleoperation & Deployment of Unitree G1 with NVIDIA GR00T SONIC",
