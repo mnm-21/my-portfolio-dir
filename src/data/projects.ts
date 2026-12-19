@@ -43,8 +43,8 @@ export const PROJECTS: Project[] = [
     title: "Humanoid Robotics for Manufacturing",
     shortTitle: "Humanoid Robotics for Manufacturing",
     category: "Humanoid Robotics",
-    tags: ["Unitree G1", "Manufacturing", "Robot Learning", "MuJoCo Warp", "Manipulation"],
-    summary: "A Nissan-sponsored CMU MRSD capstone exploring humanoid robot learning for manufacturing, combining whole-body teleoperation and an autonomy pipeline for parts kitting on the Unitree G1.",
+    tags: ["Unitree G1", "Manufacturing", "Agentic Robotics", "MuJoCo Warp", "Manipulation"],
+    summary: "A Nissan-sponsored CMU MRSD capstone developing an agentic robotics pipeline for humanoid parts kitting without teleoperation data. The complete simulated task runs without video training, using the team's autonomy pipeline.",
     media: {
       type: "video",
       src: "/assets/video/humanoid_manufacturing.mp4",
@@ -52,17 +52,18 @@ export const PROJECTS: Project[] = [
     },
     links: [
       { label: "Details", href: "/projects/humanoid-robotics-manufacturing", kind: "primary" },
+      { label: "R2R YouTube", href: "https://www.youtube.com/@R2RCMU", external: true },
     ],
     detail: {
       overview: [
         "This Nissan-sponsored Carnegie Mellon MRSD capstone explores how humanoid robots can learn and perform manufacturing tasks. The team is developing parts kitting workflows on a Unitree G1, including transferring parts between racks in a factory-inspired environment.",
-        "The project combines whole-body teleoperation with an autonomy architecture spanning perception, navigation, manipulation, and task verification. The video shows a simulated Unitree G1 policy rollout transferring a part between racks.",
+        "The goal is to perform the task without collecting teleoperation data. In simulation, the complete workflow has been performed without video training, using agentic robotics and the team's autonomy pipeline. The video shows the Unitree G1 transferring a part between racks in simulation.",
       ],
       sections: [
-        { title: "Approach", paragraphs: ["The team is exploring robot learning from human demonstrations and agentic approaches that generate and reuse task-specific robot skills. The goal is to make manipulation workflows practical with limited demonstrations while evaluating reliability and task quality."] },
+        { title: "Agentic Robotics Pipeline", paragraphs: ["The pipeline uses agentic robotics to generate and reuse task-specific robot skills, connecting perception, navigation, manipulation, and task verification into an end-to-end parts kitting workflow. The simulated task does not use teleoperation data or video training."] },
         { title: "Simulation and Hardware", paragraphs: ["Rack transfers are being evaluated in MuJoCo Warp simulation, while the physical Unitree G1 is being tested in a setup that replicates the Nissan factory. The system brings together whole-body control, perception, navigation, manipulation, and verification for the kitting workflow."] },
       ],
-      stack: ["Unitree G1", "NVIDIA SONIC", "MuJoCo Warp", "Robot Learning", "Teleoperation", "Perception", "Manipulation"],
+      stack: ["Unitree G1", "NVIDIA SONIC", "MuJoCo Warp", "Agentic Robotics", "Perception", "Navigation", "Manipulation"],
     },
   },
   {
