@@ -38,6 +38,34 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: "humanoid-robotics-manufacturing",
+    cardNumber: 13,
+    title: "Humanoid Robotics for Manufacturing",
+    shortTitle: "Humanoid Robotics for Manufacturing",
+    category: "Humanoid Robotics",
+    tags: ["Unitree G1", "Manufacturing", "Robot Learning", "MuJoCo Warp", "Manipulation"],
+    summary: "A Nissan-sponsored CMU MRSD capstone exploring humanoid robot learning for manufacturing, combining whole-body teleoperation and an autonomy pipeline for parts kitting on the Unitree G1.",
+    media: {
+      type: "video",
+      src: "/assets/video/humanoid_manufacturing.mp4",
+      alt: "Unitree G1 transferring a part between racks in simulation",
+    },
+    links: [
+      { label: "Details", href: "/projects/humanoid-robotics-manufacturing", kind: "primary" },
+    ],
+    detail: {
+      overview: [
+        "This Nissan-sponsored Carnegie Mellon MRSD capstone explores how humanoid robots can learn and perform manufacturing tasks. The team is developing parts kitting workflows on a Unitree G1, including transferring parts between racks in a factory-inspired environment.",
+        "The project combines whole-body teleoperation with an autonomy architecture spanning perception, navigation, manipulation, and task verification. The video shows a simulated Unitree G1 policy rollout transferring a part between racks.",
+      ],
+      sections: [
+        { title: "Approach", paragraphs: ["The team is exploring robot learning from human demonstrations and agentic approaches that generate and reuse task-specific robot skills. The goal is to make manipulation workflows practical with limited demonstrations while evaluating reliability and task quality."] },
+        { title: "Simulation and Hardware", paragraphs: ["Rack transfers are being evaluated in MuJoCo Warp simulation, while the physical Unitree G1 is being tested in a setup that replicates the Nissan factory. The system brings together whole-body control, perception, navigation, manipulation, and verification for the kitting workflow."] },
+      ],
+      stack: ["Unitree G1", "NVIDIA SONIC", "MuJoCo Warp", "Robot Learning", "Teleoperation", "Perception", "Manipulation"],
+    },
+  },
+  {
     id: "proprioceptive-peg-insertion",
     cardNumber: 12,
     title: "Blind Proprioceptive Peg Insertion",
